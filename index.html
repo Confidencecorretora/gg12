@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JC Contab - Área do Cliente e Atendimento Virtual Especializado" />
+  <title>JC Contab - Área do Cliente</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#2F35C3;
+      --primary2:#162BAE;
+      --accent:#3ACB32;
+      --text:#1f2328;
+      --muted:#6b7280;
+      --bg:#F7F3EC;
+      --card:#ffffff;
+      --stroke:rgba(15,23,42,.10);
+      --shadow:0 18px 45px rgba(2,6,23,.10);
+      --shadow2:0 10px 25px rgba(2,6,23,.08);
+      --radius:16px;
+      --radius2:22px;
+      --max:1170px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Jost',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.6;
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 20% -10%, rgba(47,53,195,.18), transparent 55%),
+        radial-gradient(800px 400px at 90% 0%, rgba(58,203,50,.14), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none;transition:.25s}
+    img{max-width:100%;display:block}
+    ul{list-style:none}
+
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .section{padding:72px 0}
+    .text-center{text-align:center}
+
+    /* A11y */
+    :focus-visible{outline:3px solid rgba(58,203,50,.45); outline-offset:3px; border-radius:10px}
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;
+      padding:12px 20px;
+      font-weight:600;
+      letter-spacing:.5px;
+      border-radius:999px;
+      border:1px solid transparent;
+      cursor:pointer;
+      user-select:none;
+      box-shadow:0 10px 18px rgba(2,6,23,.08);
+      transform:translateY(0);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn-green{background:var(--accent);color:#0b1a0b}
+    .btn-green:hover{filter:brightness(.95)}
+    .btn-blue{background:linear-gradient(180deg, var(--primary), var(--primary2));color:#fff}
+    .btn-blue:hover{filter:brightness(.98)}
+    .btn-ghost{
+      background:transparent;
+      border-color:rgba(255,255,255,.25);
+      color:#fff;
+      box-shadow:none;
+    }
+    .btn-ghost:hover{background:rgba(255,255,255,.08)}
+    .btn-sm{padding:10px 16px;font-size:.92rem}
+
+    /* Top bar */
+    .topbar{
+      background:rgba(255,255,255,.6);
+      border-bottom:1px solid rgba(15,23,42,.08);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      font-family:'Montserrat',sans-serif;
+      font-weight:600;
+      letter-spacing:.2px;
+      color:var(--primary2);
+    }
+    .brand-badge{
+      width:38px;height:38px;border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(180deg, rgba(47,53,195,.18), rgba(22,43,174,.12));
+      border:1px solid rgba(47,53,195,.15);
+      color:var(--primary2);
+    }
+    .top-actions{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(47,53,195,.08);
+      border:1px solid rgba(47,53,195,.12);
+      color:var(--primary2);
+      font-size:.92rem;
+      white-space:nowrap;
+    }
+
+    /* Hero */
+    .hero{
+      padding:54px 0 0;
+    }
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:28px;
+      align-items:center;
+      padding:28px;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(15,23,42,.08);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-wrap::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(500px 240px at 20% 10%, rgba(47,53,195,.22), transparent 60%),
+        radial-gradient(450px 240px at 80% 0%, rgba(58,203,50,.18), transparent 60%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .hero-left, .hero-right{position:relative; z-index:1}
+
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(22,43,174,.08);
+      border:1px solid rgba(22,43,174,.12);
+      color:var(--primary2);
+      width:fit-content;
+      font-weight:600;
+    }
+    .kicker i{opacity:.9}
+    .hero h1{
+      margin-top:14px;
+      font-size:2.45rem;
+      line-height:1.15;
+      font-weight:500;
+      color:var(--primary2);
+      letter-spacing:-.3px;
+    }
+    .hero p{
+      margin-top:12px;
+      color:#334155;
+      font-size:1.08rem;
+      max-width:52ch;
+    }
+    .hero-cta{
+      margin-top:18px;
+      display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+    }
+    .note{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .hero-media{
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,.10);
+      box-shadow:var(--shadow2);
+      background:#fff;
+    }
+    .hero-media img{
+      width:100%;
+      height:360px;
+      object-fit:cover;
+      filter:saturate(1.05) contrast(1.03);
+    }
+
+    /* Feature cards */
+    .features{
+      margin-top:26px;
+    }
+    .features-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      transform: translateY(-26px);
+    }
+    .card{
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(15,23,42,.08);
+      border-radius:var(--radius);
+      box-shadow:0 16px 30px rgba(2,6,23,.06);
+      padding:22px;
+      transition: transform .25s, box-shadow .25s, background .25s;
+      backdrop-filter: blur(10px);
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow:0 22px 40px rgba(2,6,23,.10);
+      background:rgba(255,255,255,.95);
+    }
+    .card-top{
+      display:flex;align-items:center;gap:12px;
+      margin-bottom:10px;
+    }
+    .icon-pill{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(180deg, rgba(47,53,195,.18), rgba(22,43,174,.08));
+      border:1px solid rgba(47,53,195,.14);
+      color:var(--primary2);
+      flex:0 0 auto;
+    }
+    .card h3{
+      font-family:'Montserrat',sans-serif;
+      font-size:1.02rem;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      color:#0f172a;
+    }
+    .card p{color:var(--muted); font-size:.98rem; margin-top:6px}
+    .card .actions{margin-top:14px}
+
+    /* Steps */
+    .steps{
+      background:rgba(255,255,255,.70);
+      border-top:1px solid rgba(15,23,42,.08);
+      border-bottom:1px solid rgba(15,23,42,.08);
+    }
+    .steps-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:22px;
+      margin-top:18px;
+    }
+    .step{
+      padding:22px;
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(15,23,42,.08);
+      box-shadow:0 10px 18px rgba(2,6,23,.05);
+    }
+    .step .num{
+      font-size:2.5rem;
+      font-weight:300;
+      color:rgba(22,43,174,.95);
+      letter-spacing:-1px;
+      line-height:1;
+    }
+    .step h4{margin-top:10px;font-size:1.12rem;font-weight:600;color:#0f172a}
+    .step p{margin-top:8px;color:var(--muted)}
+
+    /* About CTA */
+    .about{
+      background:linear-gradient(180deg, rgba(225,232,237,.9), rgba(225,232,237,.65));
+    }
+    .about-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .about-box{
+      padding:28px;
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.80);
+      border:1px solid rgba(15,23,42,.08);
+      box-shadow:var(--shadow2);
+    }
+    .about-box h6{
+      letter-spacing:1.2px;
+      font-size:.82rem;
+      color:rgba(22,43,174,.85);
+      text-transform:uppercase;
+      font-family:'Montserrat',sans-serif;
+    }
+    .about-box h3{
+      margin-top:10px;
+      font-size:1.85rem;
+      font-weight:500;
+      color:#0f172a;
+      letter-spacing:-.2px;
+      line-height:1.2;
+    }
+    .about-box p{margin-top:10px;color:#334155}
+    .about-list{margin-top:18px;display:grid;gap:12px}
+    .about-item{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:14px;
+      border-radius:16px;
+      background:rgba(47,53,195,.06);
+      border:1px solid rgba(47,53,195,.10);
+    }
+    .about-item i{color:var(--primary2);margin-top:2px}
+    .about-item strong{display:block;color:#0f172a}
+    .about-item span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+
+    /* What we do */
+    .what h2{
+      font-family:'Montserrat',sans-serif;
+      font-size:1.55rem;
+      color:var(--primary2);
+      letter-spacing:-.2px;
+      margin-bottom:18px;
+    }
+    .what-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-top:10px;
+    }
+    .what .card .bigicon{
+      font-size:2.4rem;
+      color:var(--primary2);
+      margin-bottom:10px;
+      opacity:.95;
+    }
+    .what .card h3{font-size:1.06rem;text-transform:none;letter-spacing:0}
+    .what .card p{margin-top:8px}
+
+    /* Testimonials */
+    .testimonials{
+      background:linear-gradient(180deg, #3F372C, #2b2721);
+      color:#fff;
+    }
+    .testimonials h3{
+      font-family:'Montserrat',sans-serif;
+      text-align:center;
+      font-size:1.9rem;
+      font-weight:600;
+      letter-spacing:-.2px;
+    }
+    .testimonials .sub{
+      text-align:center;
+      margin-top:10px;
+      opacity:.85;
+    }
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+    .tcard{
+      padding:22px;
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 18px 35px rgba(0,0,0,.18);
+    }
+    .tcard p{font-style:italic;opacity:.92}
+    .tcard .who{margin-top:14px;font-weight:700;color:var(--accent)}
+    .tcard .role{display:block;margin-top:2px;font-size:.9rem;opacity:.75}
+
+    /* Contact */
+    .contact{
+      background:linear-gradient(180deg, #032467, #021a49);
+      color:#fff;
+    }
+    .contact-wrap{
+      max-width:820px;margin:0 auto;
+      padding:26px;
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 18px 40px rgba(0,0,0,.25);
+    }
+    .contact h3{text-align:center;font-size:1.85rem;font-weight:600}
+    .contact p{text-align:center;margin-top:8px;opacity:.85}
+    .form{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .form .full{grid-column:1 / -1}
+    input, select, textarea{
+      width:100%;
+      padding:14px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.10);
+      color:#fff;
+      font-family:'Jost',sans-serif;
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{color:rgba(255,255,255,.75)}
+    textarea{min-height:120px;resize:vertical}
+    .btn-submit{
+      width:100%;
+      border:none;
+      padding:14px 16px;
+      border-radius:999px;
+      font-weight:800;
+      letter-spacing:.6px;
+      background:var(--accent);
+      color:#0b1a0b;
+      cursor:pointer;
+      box-shadow:0 18px 30px rgba(58,203,50,.22);
+    }
+    .btn-submit:hover{filter:brightness(.95)}
+
+    /* Footer */
+    footer{
+      background:#191512;
+      color:#fff;
+      padding:40px 0;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .footer-inner{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:start;
+    }
+    .footer-inner p{opacity:.9}
+    .footer-links{
+      display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end
+    }
+    .footer-links a{
+      font-size:.92rem;
+      color:rgba(255,255,255,.70);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+    }
+    .footer-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+    .copyright{
+      margin-top:16px;
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      font-size:.86rem;
+      color:rgba(255,255,255,.55);
+      border-top:1px solid rgba(255,255,255,.10);
+      padding-top:16px;
+    }
+
+    /* WhatsApp floating */
+    .wa-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:999;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+    }
+    .wa-btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      background:var(--accent);
+      color:#0b1a0b;
+      box-shadow:0 18px 35px rgba(0,0,0,.20);
+      border:1px solid rgba(0,0,0,.08);
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .wa-btn i{font-size:1.15rem}
+    .wa-hint{
+      max-width:220px;
+      background:rgba(25,21,18,.92);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      font-size:.92rem;
+      opacity:.95;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-wrap{grid-template-columns:1fr; padding:22px}
+      .hero-media img{height:300px}
+      .features-grid{grid-template-columns:1fr; transform:none}
+      .steps-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .what-grid{grid-template-columns:1fr}
+      .testimonial-grid{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr}
+      .footer-links{justify-content:flex-start}
+    }
+    @media (max-width: 420px){
+      .hero h1{font-size:2.05rem}
+      .kicker{font-size:.92rem}
+      .wa-hint{display:none}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" aria-label="JC Contab">
+        <div class="brand-badge" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></div>
+        <span>JC Contab</span>
+      </div>
+
+      <div class="top-actions">
+        <span class="chip"><i class="fa-solid fa-shield-halved"></i> Atendimento seguro</span>
+        <a class="btn btn-blue btn-sm js-wa" href="#" data-wa-text="Olá! Preciso de atendimento na Área do Cliente.">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-wrap">
+        <div class="hero-left">
+          <div class="kicker">
+            <i class="fa-solid fa-headset"></i>
+            Autoatendimento e suporte especializado
+          </div>
+
+          <h1>Área do Cliente</h1>
+          <p>Solicite 2ª via, tire dúvidas e resolva tudo com rapidez pelo nosso atendimento virtual.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-green js-wa" href="#" data-wa-text="Olá! Quero falar com o atendimento virtual da JC Contab.">
+              <i class="fab fa-whatsapp"></i> Atendimento Virtual
+            </a>
+
+            <a class="btn btn-blue js-scroll" href="#servicos">
+              <i class="fa-solid fa-bolt"></i> Ver serviços
+            </a>
+          </div>
+
+          <div class="note">
+            Resposta rápida e atendimento humanizado. Você escolhe o assunto e a gente resolve.
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-media" role="img" aria-label="Atendimento ao Cliente">
+            <img
+              src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+              alt="Atendimento ao Cliente"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE CARDS -->
+      <div class="features" id="servicos">
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-pill"><i class="fa-solid fa-receipt"></i></div>
+              <div>
+                <h3>2ª via</h3>
+                <p>Peça sua 2ª via em poucos cliques, sem complicação.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-blue btn-sm js-wa" href="#"
+                 data-wa-text="Olá! Preciso da 2ª via, por favor.">
+                Solicitar agora
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-pill"><i class="fa-solid fa-user-check"></i></div>
+              <div>
+                <h3>Área do Beneficiário</h3>
+                <p>Atendimento especializado para suas solicitações e dúvidas.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-blue btn-sm js-wa" href="#"
+                 data-wa-text="Olá! Quero acessar serviços da Área do Beneficiário.">
+                Acessar
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-pill"><i class="fa-solid fa-comments"></i></div>
+              <div>
+                <h3>Preciso de ajuda</h3>
+                <p>Fale direto com um especialista e resolva de primeira.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-blue btn-sm js-wa" href="#"
+                 data-wa-text="Olá! Preciso de ajuda com uma solicitação.">
+                Falar no chat
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- STEPS -->
+  <section class="section steps" aria-label="Como funciona">
+    <div class="container">
+      <div class="text-center">
+        <h2 style="font-family:'Montserrat',sans-serif;color:var(--primary2);font-size:1.6rem;letter-spacing:-.2px;">Como funciona</h2>
+        <p style="color:var(--muted);margin-top:10px;">Rápido, simples e do jeito que o cliente gosta.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step">
+          <div class="num">01</div>
+          <h4>Escolha o assunto</h4>
+          <p>Selecione o que você precisa (2ª via, dúvidas, solicitações) e já te direcionamos.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h4>Atendimento sem burocracia</h4>
+          <p>Conversa objetiva, sem empurra-empurra. A gente entende e resolve.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h4>Conclusão com segurança</h4>
+          <p>Você recebe o retorno com clareza, organização e atenção aos detalhes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / CTA -->
+  <section class="section about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-box">
+          <h6>ATENDIMENTO VIRTUAL</h6>
+          <h3>Servir bem para servir sempre.</h3>
+          <p>Centralizamos suas solicitações para ganhar tempo, reduzir erros e manter tudo mais simples para você.</p>
+
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-blue js-wa" href="#" data-wa-text="Olá! Quero falar com o atendimento da JC Contab.">
+              <i class="fab fa-whatsapp"></i> Entre em contato
+            </a>
+            <a class="btn btn-ghost js-scroll" href="#contato">
+              <i class="fa-solid fa-envelope"></i> Enviar mensagem
+            </a>
+          </div>
+        </div>
+
+        <div class="about-box">
+          <h6>O QUE VOCÊ GANHA</h6>
+          <div class="about-list">
+            <div class="about-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <strong>Agilidade de verdade</strong>
+                <span>Atendimento rápido com direcionamento certo logo no início.</span>
+              </div>
+            </div>
+            <div class="about-item">
+              <i class="fa-solid fa-lock"></i>
+              <div>
+                <strong>Proteção e privacidade</strong>
+                <span>Atendimento com cuidado e atenção às informações do cliente.</span>
+              </div>
+            </div>
+            <div class="about-item">
+              <i class="fa-solid fa-handshake-angle"></i>
+              <div>
+                <strong>Suporte humanizado</strong>
+                <span>Sem enrolação, com clareza e paciência para explicar.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section what">
+    <div class="container">
+      <h2 class="text-center">O que fazemos</h2>
+
+      <div class="what-grid">
+        <div class="card">
+          <div class="bigicon"><i class="fa-solid fa-diagram-project"></i></div>
+          <h3>Intermediação</h3>
+          <p>Organizamos e direcionamos sua demanda para agilizar o atendimento e reduzir retrabalho.</p>
+        </div>
+
+        <div class="card">
+          <div class="bigicon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <h3>Atendimento especializado</h3>
+          <p>Nossa equipe orienta com clareza, buscando o melhor caminho para resolver sua necessidade.</p>
+        </div>
+
+        <div class="card">
+          <div class="bigicon"><i class="fa-solid fa-people-group"></i></div>
+          <h3>Apoio personalizado</h3>
+          <p>Você não fica no “aguarde”. Aqui o suporte acompanha até finalizar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials" aria-label="Depoimentos">
+    <div class="container">
+      <h3>Depoimentos</h3>
+      <p class="sub">Alguns retornos de quem já usou nosso atendimento virtual.</p>
+
+      <div class="testimonial-grid">
+        <div class="tcard">
+          <p>"Desde o primeiro contato, atendimento eficiente e completo, solucionando todos os procedimentos que eu precisava."</p>
+          <div class="who">Caio Santana</div>
+          <span class="role">Cliente</span>
+        </div>
+        <div class="tcard">
+          <p>"Detalhamento de cada serviço prestado com agilidade e competência. Atendimento prestado com muita organização."</p>
+          <div class="who">Francine Maria</div>
+          <span class="role">Cliente</span>
+        </div>
+        <div class="tcard">
+          <p>"Opções bem explicadas, atendimento ágil e seguro. Fiquei bem tranquila com o processo."</p>
+          <div class="who">Matilda Ellis</div>
+          <span class="role">Cliente</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contato">
+    <div class="container">
+      <div class="contact-wrap">
+        <h3>Contate-nos</h3>
+        <p>Envie sua mensagem ou fale direto no WhatsApp.</p>
+
+        <form class="form" action="#" method="POST">
+          <div class="full">
+            <input type="text" name="assunto" placeholder="Assunto" required />
+          </div>
+
+          <div>
+            <input type="text" name="nome" placeholder="Nome" required />
+          </div>
+          <div>
+            <input type="text" name="sobrenome" placeholder="Sobrenome" required />
+          </div>
+
+          <div>
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+          <div>
+            <input type="tel" name="telefone" placeholder="Telefone" required />
+          </div>
+
+          <div class="full">
+            <textarea name="mensagem" placeholder="Mensagem (opcional)"></textarea>
+          </div>
+
+          <div class="full">
+            <button type="submit" class="btn-submit">ENVIAR</button>
+          </div>
+
+          <div class="full" style="text-align:center; margin-top:6px;">
+            <a class="btn btn-green js-wa" href="#" data-wa-text="Olá! Vim pelo site e preciso de atendimento.">
+              <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+            </a>
+          </div>
+        </form>
+
+        <p style="text-align:center;margin-top:14px;opacity:.8">
+          Ou envie email: <strong>especialista@jccontab.online</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.05rem">JC Contab</p>
+          <p style="margin-top:8px;color:rgba(255,255,255,.75)">
+            Área do Cliente com autoatendimento e suporte virtual.
+          </p>
+          <p style="margin-top:10px;color:var(--accent);font-weight:700">
+            especialista@jccontab.online
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#" aria-label="Sobre nós">Sobre nós</a>
+          <a href="#" aria-label="Quem somos">Quem Somos</a>
+          <a href="#" aria-label="Depoimentos">Depoimentos</a>
+          <a href="#" aria-label="Termos de uso">Termos de Uso</a>
+          <a href="#" aria-label="Política de privacidade">Política de Privacidade</a>
+          <a href="#" aria-label="SAC">SAC</a>
+        </nav>
+      </div>
+
+      <div class="copyright">
+        <span>CNPJ 00.000.000/0001-45</span>
+        <span>Intermediação de serviços. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating -->
+  <div class="wa-float" aria-label="Atalho do WhatsApp">
+    <div class="wa-hint">Precisa de 2ª via ou ajuda? Chama no WhatsApp.</div>
+    <a class="wa-btn js-wa" href="#" data-wa-text="Olá! Preciso de atendimento pela Área do Cliente.">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // =========================
+    // CONFIG CENTRAL DO WHATSAPP
+    // =========================
+    const WHATSAPP_LINK = "https://wa.link/fhusj6"; // <- TROQUE AQUI DEPOIS (apenas aqui)
+
+    // Atualiza todos os botões/links com classe .js-wa
+    function applyWhatsAppLinks(){
+      const els = document.querySelectorAll(".js-wa");
+      els.forEach(el => {
+        const txt = (el.getAttribute("data-wa-text") || "").trim();
+        const url = txt ? `${WHATSAPP_LINK}?text=${encodeURIComponent(txt)}` : WHATSAPP_LINK;
+        el.setAttribute("href", url);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      });
+    }
+
+    // Scroll suave nos botões .js-scroll
+    function applySmoothScroll(){
+      const els = document.querySelectorAll(".js-scroll");
+      els.forEach(el => {
+        el.addEventListener("click", (e) => {
+          const href = el.getAttribute("href");
+          if(!href || !href.startsWith("#")) return;
+          const target = document.querySelector(href);
+          if(!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    // Evita submit real (placeholder)
+    function handleForm(){
+      const form = document.querySelector("form");
+      if(!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Mensagem enviada (exemplo). Depois você pode integrar com backend ou serviço de formulário.");
+        form.reset();
+      });
+    }
+
+    applyWhatsAppLinks();
+    applySmoothScroll();
+    handleForm();
+  </script>
+
+</body>
+</html>
